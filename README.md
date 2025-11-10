@@ -1,18 +1,8 @@
 # AltitudeUIElement
 
-Describe your project here!
+Adds a viewable altitude UI Element, displaying your current height in exactly the same manner as how the game does it!
 
-## Template Instructions
 
-You can remove this section after you've set up your project.
-
-Next steps:
-
-- Create a copy of the `Config.Build.user.props.template` file and name it `Config.Build.user.props`
-  - This will automate copying your plugin assembly to `BepInEx/plugins/`
-  - Configure the paths to point to your game path and your `BepInEx/plugins/`
-  - Game assembly references should work if the path to the game is valid
-- Search `TODO` in the whole project to see what you should configure or modify
 
 ### Thunderstore Packaging
 

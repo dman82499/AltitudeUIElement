@@ -8,9 +8,7 @@ using UnityEngine;
 
 namespace AltitudeUIElement;
 
-// This BepInAutoPlugin attribute comes from the Hamunii.BepInEx.AutoPlugin
-// NuGet package, and it will generate the BepInPlugin attribute for you!
-// For more info, see https://github.com/Hamunii/BepInEx.AutoPlugin
+
 [BepInAutoPlugin]
 public partial class Plugin : BaseUnityPlugin
 {
@@ -33,6 +31,9 @@ public partial class Plugin : BaseUnityPlugin
         Log.LogInfo($"Plugin {Name} is loaded!");
         Log.LogInfo("patching with harmony, 2.1");
         _harmony.PatchAll(Assembly.GetExecutingAssembly());
+        AltitudeConfig.AllConfigs(Config);
+        
+        
     }
 
     
@@ -40,8 +41,6 @@ public partial class Plugin : BaseUnityPlugin
 }
 
 
-//namespace AltitudeUIElement.Patches;
-//{
 
 [HarmonyPatch]
 internal class UIPatch
@@ -84,11 +83,15 @@ internal class UIPatch
     [HarmonyPostfix]
     private static void GetHeight(CharacterStats __instance) 
     {
-        float height = __instance.heightInMeters;
+        float altitude = __instance.heightInMeters;
+        if (altitude == 8000 || altitude <= 0)
+        {
+            altitude = __instance.character.Center.z;
+        }
         if (TextComponent != null)
         {
             string heightStr = ""; //"Altitude: ";
-            heightStr += height.ToString("N0");
+            heightStr += altitude.ToString("N0");
             heightStr += "m";
             TextComponent.SetText(heightStr);
         }
@@ -101,5 +104,4 @@ internal class UIPatch
 
 
 
-//}
 
