@@ -31,12 +31,8 @@ public partial class Plugin : BaseUnityPlugin
         Log.LogInfo($"Plugin {Name} is loaded!");
         Log.LogInfo("patching with harmony, 2.1");
         _harmony.PatchAll(Assembly.GetExecutingAssembly());
-        AltitudeConfig.AllConfigs(Config);
-        
-        
+        AltitudeConfig.AllConfigs(Config);   
     }
-
-    
     
 }
 
